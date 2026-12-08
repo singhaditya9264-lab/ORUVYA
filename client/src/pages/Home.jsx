@@ -2,26 +2,9 @@ import { Link } from "react-router-dom";
 import "../style/Home.css";
 
 const categories = [
-  {
-    title: "Mehndi",
-    description: "Beautiful bridal and family mehndi artists",
-    icon: "🌿",
-  },
-  {
-    title: "Makeup & Boutique",
-    description: "Bridal makeup, hair styling and boutique services",
-    icon: "💄",
-  },
-  {
-    title: "DJs & Wedding Bands",
-    description: "Make your celebration unforgettable",
-    icon: "🎵",
-  },
-  {
-    title: "Lighting & Decoration",
-    description: "Elegant stages, lights and wedding decoration",
-    icon: "✨",
-  },
+  { title: "Photographer", description: "Candid photography, cinematic films and pre-wedding shoots", icon: "📸" },
+  { title: "Makeup Artist", description: "Bridal makeup, hair styling and draping by trusted artists", icon: "💄" },
+  { title: "Mehndi Artist", description: "Traditional and modern bridal and family mehndi designs", icon: "🌿" },
 ];
 
 export const Home = () => {
@@ -74,7 +57,7 @@ export const Home = () => {
 
               <p>{category.description}</p>
 
-              <Link to="/vendors">Explore →</Link>
+              <Link to={`/vendors?category=${encodeURIComponent(category.title)}`}>Explore →</Link>
             </div>
           ))}
         </div>
@@ -109,7 +92,7 @@ export const Home = () => {
           <div className="step">
             <span>04</span>
             <h3>Book</h3>
-            <p>Request a quote or book your wedding service.</p>
+            <p>Send a booking request and get a quick confirmation from the vendor.</p>
           </div>
         </div>
       </section>

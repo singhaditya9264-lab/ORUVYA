@@ -1,399 +1,200 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getVendorById } from "../api/vendorApi";
-import { createQuoteRequest } from "../api/bookingApi";
+import { getVendorById, checkAvailability } from "../api/vendorApi";
+import { createBooking } from "../api/bookingApi";
+import { useAuth } from "../context/AuthContext";
+import { apiError, inr, todayStr } from "../lib/format";
 import "../style/VendorDetails.css";
+import "../style/Common.css";
+
+const PLACEHOLDER = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80";
 
 export const VendorDetails = () => {
   const { id } = useParams();
+  const { user } = useAuth();
 
   const [vendor, setVendor] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeImage, setActiveImage] = useState(0);
 
-  const [weddingDate, setWeddingDate] = useState("");
-  const [weddingLocation, setWeddingLocation] = useState("");
-  const [message, setMessage] = useState("");
-  const [selectedPackage, setSelectedPackage] = useState("");
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [quoteLoading, setQuoteLoading] = useState(false);
+  const [form, setForm] = useState({ packageId: "", eventDate: "", eventLocation: "", notes: "" });
+  const [availability, setAvailability] = useState(null); // null | "checking" | true | false
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null); // { type, text }
 
   useEffect(() => {
-    const fetchVendor = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await getVendorById(id);
-
-        setVendor(response.data.data);
-      } catch (error) {
-        console.error("Failed to fetch vendor:", error);
-
-        setError(
-          error.response?.data?.message ||
-          "Failed to load vendor details."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchVendor();
+    getVendorById(id)
+      .then((res) => setVendor(res.data.data))
+      .catch((err) => setError(apiError(err, "Failed to load vendor details.")))
+      .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) {
-    return (
-      <div className="vendor-not-found">
-        <h2>Loading vendor details...</h2>
-      </div>
-    );
-  }
+  const setField = (name, value) => setForm((f) => ({ ...f, [name]: value }));
 
+  const onDateChange = async (value) => {
+    setField("eventDate", value);
+    setFeedback(null);
+    if (!value) return setAvailability(null);
+    setAvailability("checking");
+    try {
+      const { data } = await checkAvailability(id, value);
+      setAvailability(data.available);
+    } catch {
+      setAvailability(null);
+    }
+  };
+
+  const selectPackage = (pkgId) => {
+    setField("packageId", pkgId);
+    document.getElementById("booking-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!form.packageId || !form.eventDate || !form.eventLocation.trim()) {
+      return setFeedback({ type: "error", text: "Please choose a package, date and location." });
+    }
+    try {
+      setSubmitting(true);
+      setFeedback(null);
+      await createBooking({ vendorId: vendor._id, ...form });
+      setFeedback({ type: "success", text: "Booking request sent! The vendor has been notified and will respond soon." });
+      setForm({ packageId: "", eventDate: "", eventLocation: "", notes: "" });
+      setAvailability(null);
+    } catch (err) {
+      setFeedback({ type: "error", text: apiError(err, "Failed to send booking request.") });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (loading) return <div className="vendor-not-found"><h2>Loading vendor details...</h2></div>;
   if (error || !vendor) {
     return (
       <div className="vendor-not-found">
         <h1>Vendor Not Found</h1>
-
         <p>{error}</p>
-
-        <Link to="/vendors">
-          Back to Vendors
-        </Link>
+        <Link to="/vendors">Back to Vendors</Link>
       </div>
     );
   }
 
-  const handleAvailability = (event) => {
-    event.preventDefault();
-
-    if (!weddingDate || !weddingLocation) {
-      setMessage(
-        "Please select a date and enter your wedding location."
-      );
-      return;
-    }
-
-    setMessage(
-      `Availability request sent for ${weddingDate}.`
-    );
-  };
-
-  const handleQuote = (packageName) => {
-    setSelectedPackage(packageName);
-    setMessage("");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-  const submitQuoteRequest = async (event) => {
-    event.preventDefault();
-
-    if (
-      !selectedPackage ||
-      !customerName ||
-      !customerPhone ||
-      !weddingDate ||
-      !weddingLocation
-    ) {
-      setMessage("Please fill all required fields.");
-      return;
-    }
-
-    try {
-      setQuoteLoading(true);
-      setMessage("");
-
-      await createQuoteRequest({
-        vendor: vendor._id,
-        packageName: selectedPackage,
-        customerName,
-        customerPhone,
-        weddingDate,
-        weddingLocation,
-      });
-
-      setMessage(
-        "Quote request submitted successfully! The vendor will contact you soon."
-      );
-
-      setSelectedPackage("");
-      setCustomerName("");
-      setCustomerPhone("");
-    } catch (error) {
-      console.error("Quote request failed:", error);
-
-      setMessage(
-        error.response?.data?.message ||
-        "Failed to submit quote request."
-      );
-    } finally {
-      setQuoteLoading(false);
-    }
-  };
-
-  const vendorImage =
-    vendor.images?.length > 0
-      ? vendor.images[0]
-      : "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80";
+  const images = vendor.images || [];
+  const cover = images[activeImage]?.url || PLACEHOLDER;
+  const canBook = user?.role === "customer";
 
   return (
     <main className="vendor-details">
-
-      {/* Cover */}
-
       <section className="vendor-cover">
-        <img
-          src={vendorImage}
-          alt={vendor.businessName}
-        />
-
+        <img src={cover} alt={vendor.businessName} />
         <div className="cover-overlay">
           <div>
             <span>{vendor.category}</span>
-
             <h1>{vendor.businessName}</h1>
-
             <p>📍 {vendor.city}</p>
           </div>
         </div>
       </section>
 
-      {/* Main Content */}
+      {images.length > 1 && (
+        <div className="gallery-strip">
+          {images.map((img, i) => (
+            <img key={img.publicId} src={img.url} alt="" className={i === activeImage ? "active" : ""} onClick={() => setActiveImage(i)} />
+          ))}
+        </div>
+      )}
 
       <section className="vendor-main">
-
         <div className="vendor-description">
-
-          {/* Vendor Heading */}
-
           <div className="vendor-heading">
-
             <div>
-              {vendor.isVerified && (
-                <span className="verified">
-                  ✓ Verified Vendor
-                </span>
-              )}
-
+              {vendor.isVerified && <span className="verified">✓ Verified Vendor</span>}
               <h2>{vendor.businessName}</h2>
-
               <p>📍 {vendor.city}</p>
             </div>
-
             <div className="rating">
-              ⭐ {vendor.rating}
-
-              <small>
-                ({vendor.reviews} reviews)
-              </small>
+              ⭐ {vendor.rating || "New"}
+              <small>({vendor.reviews} reviews)</small>
             </div>
-
           </div>
-
-          {/* Message */}
-
-          {message && (
-            <div className="vendor-message">
-              {message}
-            </div>
-          )}
-          {selectedPackage && (
-            <div className="quote-form">
-
-              <h3>Request a Quote</h3>
-
-              <p>
-                Package: <strong>{selectedPackage}</strong>
-              </p>
-
-              <form onSubmit={submitQuoteRequest}>
-
-                <label>
-                  Your Name
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  value={customerName}
-                  onChange={(event) =>
-                    setCustomerName(event.target.value)
-                  }
-                />
-
-                <label>
-                  Phone Number
-                </label>
-
-                <input
-                  type="tel"
-                  placeholder="Enter your phone number"
-                  value={customerPhone}
-                  onChange={(event) =>
-                    setCustomerPhone(event.target.value)
-                  }
-                />
-
-                <button
-                  type="submit"
-                  disabled={quoteLoading}
-                >
-                  {quoteLoading
-                    ? "Submitting..."
-                    : "Submit Quote Request"}
-                </button>
-
-              </form>
-
-            </div>
-          )}
-
-          {/* About */}
 
           <div className="about-vendor">
-
             <h3>About This Vendor</h3>
-
-            <p>{vendor.description}</p>
-
+            <p>{vendor.description || "This vendor has not added a description yet."}</p>
           </div>
-
-          {/* Packages */}
 
           <div className="packages">
-
             <h3>Packages</h3>
-
             {vendor.packages?.length > 0 ? (
               <div className="package-grid">
-
-                {vendor.packages.map((pkg, index) => (
-
-                  <div
-                    className="package-card"
-                    key={pkg._id || index}
-                  >
-
+                {vendor.packages.map((pkg) => (
+                  <div className={`package-card ${form.packageId === pkg._id ? "selected" : ""}`} key={pkg._id}>
                     <div className="package-top">
-
                       <h4>{pkg.name}</h4>
-
-                      <strong>
-                        ₹{pkg.price.toLocaleString("en-IN")}
-                      </strong>
-
+                      <strong>{inr(pkg.price)}</strong>
                     </div>
-
-                    {pkg.duration && (
-                      <p className="duration">
-                        ⏱ {pkg.duration}
-                      </p>
-                    )}
-
+                    {pkg.duration && <p className="duration">⏱ {pkg.duration}</p>}
                     {pkg.features?.length > 0 && (
-                      <ul>
-                        {pkg.features.map((feature, featureIndex) => (
-                          <li key={featureIndex}>
-                            ✓ {feature}
-                          </li>
-                        ))}
-                      </ul>
+                      <ul>{pkg.features.map((f, i) => <li key={i}>✓ {f}</li>)}</ul>
                     )}
-
-                    <button
-                      onClick={() =>
-                        handleQuote(pkg.name)
-                      }
-                    >
-                      Request Quote
-                    </button>
-
+                    {canBook && <button onClick={() => selectPackage(pkg._id)}>{form.packageId === pkg._id ? "Selected" : "Select Package"}</button>}
                   </div>
-
                 ))}
-
               </div>
             ) : (
-              <p>
-                No packages available for this vendor yet.
-              </p>
+              <p>No packages available for this vendor yet.</p>
             )}
-
           </div>
-
         </div>
 
-        {/* Booking Card */}
-
-        <aside className="booking-card">
-
+        <aside className="booking-card" id="booking-card">
           <h3>Book This Vendor</h3>
 
-          <p>
-            Check availability for your wedding date.
-          </p>
+          {!user ? (
+            <>
+              <p>Log in to send a booking request.</p>
+              <Link to="/login" state={{ from: `/vendors/${id}` }} className="availability-btn btn-link">Login to Book</Link>
+              <p className="muted">New here? <Link to="/register">Create an account</Link></p>
+            </>
+          ) : !canBook ? (
+            <p>Only customer accounts can book vendors.</p>
+          ) : (
+            <form onSubmit={submit}>
+              <label>Package</label>
+              <select value={form.packageId} onChange={(e) => setField("packageId", e.target.value)}>
+                <option value="">Select a package</option>
+                {vendor.packages.map((p) => <option key={p._id} value={p._id}>{p.name} — {inr(p.price)}</option>)}
+              </select>
 
-          <form onSubmit={handleAvailability}>
+              <label>Event Date</label>
+              <input type="date" min={todayStr()} value={form.eventDate} onChange={(e) => onDateChange(e.target.value)} />
+              {availability === "checking" && <p className="avail muted">Checking availability…</p>}
+              {availability === true && <p className="avail ok">✓ Available on this date</p>}
+              {availability === false && <p className="avail bad">✗ Not available on this date</p>}
 
-            <label>
-              Wedding Date
-            </label>
+              <label>Event Location</label>
+              <input type="text" placeholder="Venue / city" value={form.eventLocation} onChange={(e) => setField("eventLocation", e.target.value)} />
 
-            <input
-              type="date"
-              value={weddingDate}
-              onChange={(event) =>
-                setWeddingDate(event.target.value)
-              }
-              min={
-                new Date()
-                  .toISOString()
-                  .split("T")[0]
-              }
-            />
+              <label>Notes (optional)</label>
+              <textarea rows="3" placeholder="Timings, style preferences…" value={form.notes} onChange={(e) => setField("notes", e.target.value)} />
 
-            <label>
-              Wedding Location
-            </label>
+              <button type="submit" className="availability-btn" disabled={submitting || availability === false}>
+                {submitting ? "Sending…" : "Send Booking Request"}
+              </button>
+            </form>
+          )}
 
-            <input
-              type="text"
-              placeholder="Enter wedding location"
-              value={weddingLocation}
-              onChange={(event) =>
-                setWeddingLocation(event.target.value)
-              }
-            />
+          {feedback && (
+            <div className={`feedback ${feedback.type}`}>
+              {feedback.text}
+              {feedback.type === "success" && <> <Link to="/my-bookings">View my bookings</Link></>}
+            </div>
+          )}
 
-            <button
-              type="submit"
-              className="availability-btn"
-            >
-              Check Availability
-            </button>
-
-          </form>
-
-          <div className="booking-note">
-
-            ✓ Secure booking
-            <br />
-
-            ✓ Verified vendor
-            <br />
-
-            ✓ Easy enquiry process
-
-          </div>
-
+          <div className="booking-note">✓ Instant vendor notification<br />✓ Verified vendors<br />✓ Easy enquiry process</div>
         </aside>
-
       </section>
-
     </main>
   );
 };

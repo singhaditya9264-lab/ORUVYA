@@ -1,28 +1,31 @@
 {
-  "name":  "vivahseva-server",
-  "version": "1.0.0",
+  "name": "vivahseva-server",
+  "version": "2.0.0",
   "type": "module",
-  
- "description": "VivahSeva backend API",
+  "description": "VivahSeva backend API",
   "main": "server.js",
+  "engines": { "node": ">=20" },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon server.js",
-  "start": "node server.js",
-  "seed": "node seedVendors.js"
+    "start": "node server.js",
+    "seed": "node scripts/seedVendors.js",
+    "make-admin": "node scripts/makeAdmin.js"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.5",
-    "express": "^5.2.1",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.10.3"
+    "cloudinary": "^2.5.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.0.2",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.10.0",
+    "multer": "^2.0.0",
+    "socket.io": "^4.8.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.9"
   }
 }

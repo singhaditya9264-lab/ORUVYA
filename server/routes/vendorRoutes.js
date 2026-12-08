@@ -1,13 +1,8 @@
-import express from "express";
-import {
-  getVendors,
-  getVendorById,
-} from "../controllers/vendorController.js";
+import { Router } from "express";
+import { getVendors, getVendorById, checkAvailability } from "../controllers/vendorController.js";
 
-const router = express.Router();
-
+const router = Router();
 router.get("/", getVendors);
-
+router.get("/:id/availability", checkAvailability);
 router.get("/:id", getVendorById);
-
 export default router;
