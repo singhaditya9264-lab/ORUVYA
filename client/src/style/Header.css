@@ -1,105 +1,235 @@
+/* ===== Header ===== */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
-  height: 75px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1e6ea;
+}
+
+.header-bar {
+  height: 78px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  background: #ffffff;
-  border-bottom: 1px solid #eeeeee;
-
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  gap: 24px;
 }
 
-.logo a {
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  flex: none;
   text-decoration: none;
-  font-size: 28px;
+}
+.logo img {
+  display: block;
+  height: 58px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+}
+.logo-text {
+  font-size: 26px;
   font-weight: 800;
+  letter-spacing: 1px;
   color: #8b1e3f;
 }
 
+/* Desktop nav (active link ke neeche underline) */
 .nav {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 38px;
 }
-
 .nav a {
+  position: relative;
+  padding: 8px 2px;
   text-decoration: none;
   color: #333;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  transition: 0.3s;
+  transition: color 0.25s;
 }
-
 .nav a:hover,
 .nav a.active {
   color: #8b1e3f;
 }
+.nav a.active {
+  font-weight: 700;
+}
+.nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: #8b1e3f;
+}
 
+/* Right side: bell, naam, buttons, hamburger */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
 .header-buttons {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
-
-.login-btn,
-.register-btn {
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 6px;
+.header-user {
   font-size: 14px;
   font-weight: 600;
+  color: #2d1a20;
 }
 
- .login-btn {
- color: white;
-  background: #8b1e3f;
+.login-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 11px 22px;
+  border-radius: 10px;
   border: 1px solid #8b1e3f;
-} 
-
-.register-btn {
-  color: white;
   background: #8b1e3f;
-  border: 1px solid #8b1e3f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.25s;
 }
-
 .login-btn:hover {
   background: #6f1632;
-  
 }
 
-.register-btn:hover {
-  background: #6f1632;
+/* Hamburger (sirf tablet / mobile par dikhta hai) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ecd9df;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #8b1e3f;
+  transition: transform 0.25s, opacity 0.2s;
+}
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 850px) {
-  .header {
-    padding: 0 4%;
+/* Mobile menu panel (desktop par chhupa rehta hai) */
+.mobile-menu {
+  display: none;
+}
+
+/* ===== Tablet / Mobile ===== */
+@media (max-width: 900px) {
+  .header-bar {
+    height: 68px;
+    padding: 0 5%;
+    gap: 12px;
+  }
+  .logo img {
+    height: 48px;
+    max-width: 160px;
   }
 
-  .nav {
-    gap: 15px;
-  }
-
+  .nav,
   .header-buttons {
     display: none;
   }
-}
-
-@media (max-width: 600px) {
-  .header {
-    height: auto;
-    padding: 15px 5%;
-    flex-direction: column;
-    gap: 15px;
+  .menu-toggle {
+    display: inline-flex;
   }
 
-  .nav {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
+  .mobile-menu {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: #fff;
+    border-top: 1px solid transparent;
+    transition: max-height 0.3s ease, visibility 0s 0.3s;
+  }
+  .mobile-menu.open {
+    max-height: 520px;
+    visibility: visible;
+    border-top-color: #f1e6ea;
+    box-shadow: 0 16px 28px rgba(139, 30, 63, 0.12);
+    transition: max-height 0.3s ease, visibility 0s;
+  }
+  .mobile-menu-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 5% 22px;
+  }
+
+  .mobile-link {
+    padding: 15px 4px;
+    border-bottom: 1px solid #f6eef1;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-link.active {
+    color: #8b1e3f;
+  }
+
+  .mobile-auth {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .mobile-auth .login-btn {
+    width: 100%;
+    padding: 13px 22px;
+  }
+  .mobile-user {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d1a20;
+  }
+
+  /* Notification panel mobile par screen ke andar rahe */
+  .header .bell-panel {
+    position: fixed;
+    left: 5vw;
+    right: 5vw;
+    top: 74px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo img {
+    height: 42px;
+    max-width: 130px;
   }
 }

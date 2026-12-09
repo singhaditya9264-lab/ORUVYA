@@ -40,7 +40,7 @@ export const Vendors = () => {
   return (
     <main className="vendors-page">
       <section className="vendors-header">
-        <p>VIVAHSEVA VENDORS</p>
+        <p>ORUVYA VENDORS</p>
         <h1>Find Wedding Professionals</h1>
         <span>Discover trusted photographers, makeup artists and mehndi artists.</span>
       </section>

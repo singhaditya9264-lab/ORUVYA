@@ -1,0 +1,251 @@
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  padding: 70px 8% 170px;
+  overflow: hidden;
+  background: linear-gradient(100deg, #fff6f7 0%, #fdeaef 45%, #f8d3df 100%);
+}
+
+/* Right side wedding photo, left mein soft fade */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  background: url("/hero-wedding.jpg") center right / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+
+/* Neeche ki taraf halka pink fade, services strip ke peeche */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(248, 211, 223, 0) 0%, rgba(240, 150, 175, 0.55) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero-small {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  color: #a3123f;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+.hero-small::after {
+  content: "";
+  width: 150px;
+  height: 1px;
+  background: rgba(139, 30, 63, 0.35);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: #3d0b22;
+  text-shadow: 0 1px 14px rgba(255, 246, 247, 0.9);
+}
+
+.hero-description {
+  max-width: 600px;
+  margin: 26px 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #4b3a41;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+.primary-btn {
+  background: #8b1e3f;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(139, 30, 63, 0.3);
+}
+.primary-btn:hover {
+  background: #6f1632;
+  transform: translateY(-2px);
+}
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid #8b1e3f;
+  color: #8b1e3f;
+}
+.secondary-btn:hover {
+  background: #8b1e3f;
+  color: #fff;
+}
+
+/* ===== Services strip ===== */
+.hero-services {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  right: 7%;
+  bottom: 44px;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(139, 30, 63, 0.16);
+}
+
+.hero-services li + li {
+  border-left: 1px solid rgba(139, 30, 63, 0.18);
+}
+
+.hero-service {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 14px;
+  color: #8b1e3f;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: 0.25s;
+}
+.hero-service svg {
+  flex: none;
+}
+.hero-service span {
+  color: #3d1a28;
+}
+.hero-service small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #a3123f;
+}
+a.hero-service:hover {
+  transform: translateY(-3px);
+}
+.hero-service.is-soon {
+  cursor: default;
+  opacity: 0.8;
+}
+
+/* ===== Laptop / chhota desktop ===== */
+@media (max-width: 1280px) and (min-width: 1001px) {
+  .hero {
+    padding: 60px 5% 170px;
+  }
+  .hero::before {
+    width: 52%;
+  }
+  .hero-content {
+    max-width: 560px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+  }
+  .hero-description {
+    max-width: 460px;
+  }
+  .hero-services {
+    left: 4%;
+    right: 4%;
+  }
+  .hero-service {
+    gap: 10px;
+    padding: 16px 10px;
+    font-size: 15px;
+  }
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1000px) {
+  .hero {
+    min-height: auto;
+    padding: 60px 6% 40px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero::before {
+    width: 100%;
+    opacity: 0.28;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  }
+  .hero::after {
+    display: none;
+  }
+  .hero-services {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 44px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-services li:nth-child(odd) {
+    border-left: 0;
+  }
+  .hero-services li:nth-child(n + 3) {
+    border-top: 1px solid rgba(139, 30, 63, 0.14);
+  }
+  /* 5th item akela ho to poori row le le */
+  .hero-services li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-small::after {
+    display: none;
+  }
+  .hero-services {
+    grid-template-columns: 1fr;
+  }
+  .hero-services li + li {
+    border-left: 0;
+    border-top: 1px solid rgba(139, 30, 63, 0.14);
+  }
+  .hero-service {
+    justify-content: flex-start;
+    padding-left: 24px;
+  }
+}

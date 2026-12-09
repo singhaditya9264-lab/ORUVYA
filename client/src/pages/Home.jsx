@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Hero } from "../components/Hero";
 import "../style/Home.css";
 
 const categories = [
@@ -11,32 +12,7 @@ export const Home = () => {
   return (
     <main>
       {/* Hero */}
-      <section className="hero">
-        <div className="hero-content">
-          <p className="hero-small">WELCOME TO VIVAHSEVA</p>
-
-          <h1>
-            Your Wedding.
-            <br />
-            Everything Booked in One Place.
-          </h1>
-
-          <p className="hero-description">
-            Discover trusted wedding service providers, compare packages,
-            check availability and make your wedding arrangements easier.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/vendors" className="primary-btn">
-              Explore Vendors
-            </Link>
-
-            <Link to="/register" className="secondary-btn">
-              Join VivahSeva
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* Categories */}
       <section className="categories">

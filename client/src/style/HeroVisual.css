@@ -1,0 +1,38 @@
+.hero-visual {
+  flex: 1 1 380px;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.hero-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Halka floating animation */
+.hv-float {
+  animation: hv-float 5s ease-in-out infinite;
+}
+.hv-float-b {
+  animation-delay: -2.5s;
+}
+
+@keyframes hv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-float { animation: none; }
+}
+
+/* Tablet / mobile: visual neeche aa jaye */
+@media (max-width: 900px) {
+  .hero-visual {
+    flex-basis: 100%;
+    max-width: 360px;
+    margin: 20px auto 0;
+  }
+}

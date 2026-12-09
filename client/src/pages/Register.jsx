@@ -64,12 +64,12 @@ export const Register = () => {
         <div className="register-card">
 
           <div className="register-heading">
-            <p>JOIN VIVAHSEVA</p>
+            <p>JOIN ORUVYA</p>
 
             <h1>Create Your Account</h1>
 
             <span>
-              Start planning your perfect wedding with VivahSeva.
+              Start planning your perfect wedding with ORUVYA.
             </span>
           </div>
 

@@ -50,12 +50,12 @@ export const Login = () => {
         <div className="auth-info">
           <p>WELCOME BACK</p>
           <h1>Your Wedding<br />Journey Continues.</h1>
-          <span>Login to manage your wedding services, bookings and enquiries with VivahSeva.</span>
+          <span>Login to manage your wedding services, bookings and enquiries with ORUVYA.</span>
         </div>
 
         <div className="auth-card">
           <h2>Login</h2>
-          <p className="auth-subtitle">Login to your VivahSeva account</p>
+          <p className="auth-subtitle">Login to your ORUVYA account</p>
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
