@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { notFound, errorHandler } from "./middleware/error.js";
+import agentRoutes from "./routes/agentRoutes.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import vendorRoutes from "./routes/vendorRoutes.js";
@@ -28,6 +29,7 @@ app.use("/api/vendor", vendorProfileRoutes); // logged-in vendor managing their 
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/agent", agentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

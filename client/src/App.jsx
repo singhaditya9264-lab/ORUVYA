@@ -5,6 +5,7 @@ import { NotificationProvider } from "./context/NotificationContext";
 import { Header } from "./components/Header";
 import { Toast } from "./components/Toast";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AssistantWidget } from "./components/AssistantWidget";
 
 import { Home } from "./pages/Home";
 import { Vendors } from "./pages/Vendors";
@@ -63,6 +64,7 @@ function App() {
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <AssistantWidget />
         </NotificationProvider>
       </AuthProvider>
     </BrowserRouter>

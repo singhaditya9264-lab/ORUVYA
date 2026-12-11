@@ -4,7 +4,9 @@
   "type": "module",
   "description": "VivahSeva backend API",
   "main": "server.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
@@ -13,6 +15,8 @@
   },
   "license": "ISC",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@google/genai": "^3.9.0",
     "cloudinary": "^2.5.1",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
