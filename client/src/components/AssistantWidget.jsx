@@ -23,7 +23,12 @@ const SUGGESTIONS = {
 let counter = 0;
 const uid = () => `m${++counter}`;
 
-const errorText = (err) => err?.response?.data?.message || "I couldn't reach the assistant. Please check your connection and try again.";
+const errorText = (err) => {
+  const data = err?.response?.data;
+  const base = data?.message || "I couldn't reach the assistant. Please check your connection and try again.";
+  // Sirf development mein: server ne asli wajah bheji ho to dikhao
+  return import.meta.env.DEV && data?.detail ? `${base}\n\n[dev] ${data.detail}` : base;
+};
 
 // Sabse nayi unresolved confirm request (agar hai)
 const findPending = (messages) => {

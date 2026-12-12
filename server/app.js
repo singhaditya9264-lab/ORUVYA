@@ -21,7 +21,7 @@ app.use(cors({ origin: env.clientOrigins, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false }));
 
-app.get("/", (req, res) => res.json({ success: true, message: "VivahSeva API is running" }));
+app.get("/", (req, res) => res.json({ success: true, message: "ORUVYA API is running" }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/vendors", vendorRoutes);

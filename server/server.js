@@ -17,7 +17,7 @@ const start = async () => {
   await connectDB();
   const server = http.createServer(app);
   initSocket(server);
-  server.listen(env.port, () => console.log(`VivahSeva server running on port ${env.port}`));
+  server.listen(env.port, () => console.log(`ORUVYA server running on port ${env.port}`));
 };
 
 start();

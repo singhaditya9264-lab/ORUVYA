@@ -1,8 +1,8 @@
 {
-  "name": "vivahseva-server",
+  "name": "ORUVYA-server",
   "version": "2.0.0",
   "type": "module",
-  "description": "VivahSeva backend API",
+  "description": "ORUVYA backend API",
   "main": "server.js",
   "engines": {
     "node": ">=20"

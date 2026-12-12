@@ -28,9 +28,16 @@ export const env = {
   agent: {
     apiKey: process.env.GEMINI_API_KEY,
     // Model ka naam Google AI Studio mein dekh lo. "model not found" aaye to .env mein AGENT_MODEL badal do.
-    model: process.env.AGENT_MODEL || "gemini-3.8-flash",
+    model: process.env.AGENT_MODEL || "gemini-3.5-flash-lite",
+    // Optional: primary model busy / limit par ho to ye doosra model try hota hai (limit aksar model ke hisaab se alag hoti hai)
+    fallbackModel: process.env.AGENT_FALLBACK_MODEL || "",
+    retryDelayMs: Number(process.env.AGENT_RETRY_DELAY_MS) || 1200,
     // Gemini ke "thinking" tokens bhi isi limit mein ginte hain
     maxTokens: Number(process.env.AGENT_MAX_TOKENS) || 2048,
+    // "low" (default): kam thinking = tez jawab. "default": Google ka default (zyada sochta hai, dheema).
+    thinking: process.env.AGENT_THINKING || "low",
+    // AGENT_DEBUG=1 par har model call aur tool ka time terminal mein dikhta hai
+    debug: process.env.AGENT_DEBUG === "1",
     // Ek user ek ghante mein kitne messages bhej sakta hai (cost control)
     hourlyLimit: Number(process.env.AGENT_HOURLY_LIMIT) || 40,
   },

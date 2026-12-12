@@ -13,7 +13,7 @@ const clean = (v) => String(v ?? "-").replace(/[\n\t]+/g, " ").replace(/ {2,}/g,
 /**
  * Sends the approved "new_booking_request" template. Template body (5 variables):
  *   Hello {{1}}, you have a new booking request from {{2}} for {{3}} on {{4}} at {{5}}.
- *   Open VivahSeva to accept or decline.
+ *   Open ORUVYA to accept or decline.
  * Business-initiated WhatsApp messages MUST use an approved template.
  * Returns { status: "sent" | "failed" | "skipped", error? } and never throws.
  */

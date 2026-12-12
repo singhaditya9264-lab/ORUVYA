@@ -54,10 +54,14 @@ export const chat = async (req, res) => {
     const result = await runAgent({
       client: ai,
       model: env.agent.model,
+      fallbackModel: env.agent.fallbackModel,
+      retryDelayMs: env.agent.retryDelayMs,
       maxTokens: env.agent.maxTokens,
       system: buildSystemPrompt(req.user.role, data.inputMode),
       tools: toolsForRole(req.user.role),
       messages: history,
+      thinkingSetting: env.agent.thinking,
+      log: env.agent.debug ? (line) => console.log(`[agent] ${line}`) : undefined,
       runTool: (name, input) => runTool(ctx, name, input),
     });
 
@@ -68,12 +72,23 @@ export const chat = async (req, res) => {
         : "Sorry, I couldn't finish that. Could you try asking again in a simpler way?");
     res.json({ success: true, reply, pendingActions: ctx.pending });
   } catch (err) {
-    console.error("Agent error:", err?.status || "", err?.message);
-    // 429 = rate limit (free tier mein jaldi lag sakta hai), 503 = Gemini busy
-    const busy = err?.status === 429 || err?.status === 503;
-    res.status(busy ? 503 : 502).json({
+    const status = err?.status;
+    console.error(`Agent error: ${status || ""} ${err?.message}`);
+    // 429 = Gemini ki limit poori (free tier mein jaldi), 500/503/504 = Gemini busy, 404 = model ka naam galat,
+    // 400/403 = API key ya region ki dikkat. Asli wajah upar terminal mein dikhti hai.
+    const quota = status === 429;
+    const overloaded = status === 500 || status === 503 || status === 504;
+    const message = quota
+      ? "The assistant has reached its usage limit for the moment. Please try again in a minute."
+      : overloaded
+        ? "The assistant is busy right now. Please try again in a moment."
+        : "The assistant is not available right now. Please try again.";
+    res.status(quota || overloaded ? 503 : 502).json({
       success: false,
-      message: busy ? "The assistant is busy right now. Please try again in a moment." : "The assistant is not available right now. Please try again.",
+      message,
+      code: quota ? "quota" : overloaded ? "overloaded" : "error",
+      // Development mein asli wajah chat mein bhi dikhao (production mein kabhi nahi)
+      ...(env.isProd ? {} : { detail: String(err?.message ?? "").slice(0, 300) }),
     });
   }
 };
