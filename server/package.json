@@ -11,7 +11,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node scripts/seedVendors.js",
-    "make-admin": "node scripts/makeAdmin.js"
+    "make-admin": "node scripts/makeAdmin.js",
+    "backfill-location": "node scripts/backfillLocation.js"
   },
   "license": "ISC",
   "dependencies": {

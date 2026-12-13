@@ -4,6 +4,7 @@ import Vendor from "../models/Vendor.js";
 import { CATEGORIES } from "../utils/constants.js";
 import { parse } from "../utils/validate.js";
 import { notifyAdmins } from "../services/notificationService.js";
+import { findAreaByCity, toGeoPoint } from "../utils/serviceArea.js";
 
 const phone = z.string().trim().regex(/^[+\d][\d\s-]{7,16}$/, "Enter a valid phone number");
 
@@ -41,6 +42,15 @@ export const register = async (req, res) => {
   const existing = await User.findOne({ firebaseUid: uid });
   if (existing) return res.json({ success: true, ...(await profileOf(existing)) });
 
+  // Abhi vendors sirf service area (Lucknow) me join kar sakte hain
+  const area = data.role === "vendor" ? findAreaByCity(data.vendor.city) : null;
+  if (data.role === "vendor" && !area) {
+    return res.status(400).json({
+      success: false,
+      message: "ORUVYA is currently live only in Lucknow. Vendors from other cities can join once we launch there.",
+    });
+  }
+
   if (await User.exists({ email: email.toLowerCase() })) {
     return res.status(409).json({ success: false, message: "An account with this email already exists" });
   }
@@ -56,7 +66,14 @@ export const register = async (req, res) => {
   let vendor = null;
   if (data.role === "vendor") {
     try {
-      vendor = await Vendor.create({ owner: user._id, phone: data.phone, whatsappNumber: data.phone, ...data.vendor });
+      vendor = await Vendor.create({
+        owner: user._id,
+        phone: data.phone,
+        whatsappNumber: data.phone,
+        ...data.vendor,
+        city: area.name, // "lucknow" -> "Lucknow"
+        location: toGeoPoint(area.lat, area.lng), // vendor baad me dashboard se exact shop location set kar sakta hai
+      });
     } catch (err) {
       await User.deleteOne({ _id: user._id }); // don't leave a vendor account without a profile
       throw err;

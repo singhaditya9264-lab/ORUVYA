@@ -197,3 +197,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Vendor card par "X km away" */
+.distance {
+  color: #8b1e3f;
+  font-weight: 600;
+}
+
+.nearby-note {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin: -10px 0 18px;
+}

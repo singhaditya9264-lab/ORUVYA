@@ -5,6 +5,7 @@ import "../config/env.js";
 import mongoose from "mongoose";
 import User from "../models/User.js";
 import Vendor from "../models/Vendor.js";
+import { toGeoPoint } from "../utils/serviceArea.js";
 
 const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
 
@@ -15,6 +16,7 @@ const demo = [
     city: "Lucknow",
     description: "Candid wedding photography and cinematic films. Pre-wedding shoots, ceremonies and receptions.",
     image: img("photo-1519741497674-611481863552"),
+    geo: [26.8564, 81.007], // Gomti Nagar
     rating: 4.9,
     reviews: 142,
     packages: [
@@ -28,6 +30,7 @@ const demo = [
     city: "Lucknow",
     description: "HD and airbrush bridal makeup with hair styling and saree draping.",
     image: img("photo-1487412720507-e7ab37603c6f"),
+    geo: [26.85, 80.9499], // Hazratganj
     rating: 4.8,
     reviews: 94,
     packages: [
@@ -41,6 +44,7 @@ const demo = [
     city: "Lucknow",
     description: "Traditional and modern bridal mehndi designs for weddings and family functions.",
     image: img("photo-1606800052052-a08af7148866"),
+    geo: [26.8934, 80.9396], // Aliganj
     rating: 4.9,
     reviews: 128,
     packages: [
@@ -53,7 +57,7 @@ const demo = [
 await mongoose.connect(process.env.MONGO_URI);
 
 for (const [i, v] of demo.entries()) {
-  const { image, ...fields } = v;
+  const { image, geo, ...fields } = v;
   const owner = await User.findOneAndUpdate(
     { email: `demo.vendor${i + 1}@vivahseva.local` },
     {
@@ -68,7 +72,7 @@ for (const [i, v] of demo.entries()) {
   );
   await Vendor.findOneAndUpdate(
     { owner: owner._id },
-    { ...fields, owner: owner._id, images: [{ url: image, publicId: `demo/${i + 1}` }], isVerified: true, status: "approved" },
+    { ...fields, owner: owner._id, location: toGeoPoint(geo[0], geo[1]), images: [{ url: image, publicId: `demo/${i + 1}` }], isVerified: true, status: "approved" },
     { upsert: true }
   );
 }

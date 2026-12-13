@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { firebaseConfigured } from "./lib/firebase";
 import { AuthProvider } from "./context/AuthContext";
 import { NotificationProvider } from "./context/NotificationContext";
+import { LocationProvider } from "./context/LocationContext";
 import { Header } from "./components/Header";
 import { Toast } from "./components/Toast";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -35,6 +36,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <NotificationProvider>
+         <LocationProvider>
           <Header />
           <Toast />
 
@@ -65,6 +67,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <AssistantWidget />
+         </LocationProvider>
         </NotificationProvider>
       </AuthProvider>
     </BrowserRouter>

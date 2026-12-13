@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { authErrorMessage } from "../lib/authErrors";
 import { homeFor } from "../lib/roles";
 import { CATEGORIES } from "../lib/format";
+import { SERVED_CITIES } from "../lib/serviceArea";
 import "../style/Register.css";
 import "../style/Common.css";
 
@@ -19,7 +20,7 @@ export const Register = () => {
     role: "customer",
     businessName: "",
     category: CATEGORIES[0],
-    city: "",
+    city: SERVED_CITIES[0],
     description: "",
   });
   const [error, setError] = useState("");
@@ -190,14 +191,16 @@ export const Register = () => {
                   </div>
                   <div className="form-group">
                     <label>City</label>
-                    <input type="text" name="city" placeholder="e.g. Lucknow" value={formData.city} onChange={handleChange} required />
+                    <select name="city" value={formData.city} onChange={handleChange}>
+                      {SERVED_CITIES.map((c) => <option key={c}>{c}</option>)}
+                    </select>
                   </div>
                 </div>
                 <div className="form-group">
                   <label>About Your Work</label>
                   <textarea name="description" rows="3" placeholder="Tell customers about your style and experience" value={formData.description} onChange={handleChange} />
                 </div>
-                <p className="form-info">Your profile goes live after admin approval. You can add photos and packages from your dashboard. Booking alerts are sent to your phone number on WhatsApp.</p>
+                <p className="form-info">ORUVYA is currently live only in Lucknow, so vendors can join from Lucknow for now. Your profile goes live after admin approval. You can add photos and packages from your dashboard. Booking alerts are sent to your phone number on WhatsApp.</p>
               </div>
             )}
 

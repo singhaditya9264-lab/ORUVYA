@@ -2,6 +2,7 @@ import { z } from "zod";
 import Vendor from "../models/Vendor.js";
 import { getCloudinary } from "../config/cloudinary.js";
 import { parse, toUtcDay, todayUtc } from "../utils/validate.js";
+import { findAreaByCity, findServiceArea, toGeoPoint } from "../utils/serviceArea.js";
 
 const MAX_IMAGES = 12;
 
@@ -21,12 +22,40 @@ const profileSchema = z.object({
   address: z.string().trim().max(200).optional(),
   phone: z.string().trim().max(20).optional(),
   whatsappNumber: z.string().trim().max(20).optional(),
+  // Exact shop location (browser GPS se). Dono saath me chahiye.
+  latitude: z.coerce.number().min(-90).max(90).optional(),
+  longitude: z.coerce.number().min(-180).max(180).optional(),
 });
 
 export const updateMyVendor = async (req, res) => {
   const data = parse(profileSchema, req.body, res);
   if (!data) return;
-  Object.assign(req.vendor, data);
+  const { latitude, longitude, ...fields } = data;
+
+  if ((latitude === undefined) !== (longitude === undefined)) {
+    return res.status(400).json({ success: false, message: "Both latitude and longitude are required" });
+  }
+
+  const cityName = fields.city ?? req.vendor.city;
+  const area = findAreaByCity(cityName);
+  if (fields.city !== undefined) {
+    if (!area) {
+      return res.status(400).json({ success: false, message: "ORUVYA is currently live only in Lucknow. Please choose Lucknow as your city." });
+    }
+    fields.city = area.name;
+  }
+
+  if (latitude !== undefined) {
+    if (!findServiceArea(latitude, longitude)) {
+      return res.status(400).json({ success: false, message: "Your shop location must be within 40 km of Lucknow." });
+    }
+    req.vendor.location = toGeoPoint(latitude, longitude);
+  } else if (area && !req.vendor.location) {
+    // Purane vendors jinki location set nahi thi: shehar ke center se shuru karo
+    req.vendor.location = toGeoPoint(area.lat, area.lng);
+  }
+
+  Object.assign(req.vendor, fields);
   await req.vendor.save();
   res.json({ success: true, data: req.vendor });
 };

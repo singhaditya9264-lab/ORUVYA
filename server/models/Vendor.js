@@ -13,6 +13,15 @@ const imageSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// GeoJSON point: coordinates = [longitude, latitude]
+const pointSchema = new mongoose.Schema(
+  {
+    type: { type: String, enum: ["Point"], required: true },
+    coordinates: { type: [Number], required: true },
+  },
+  { _id: false }
+);
+
 const vendorSchema = new mongoose.Schema(
   {
     owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, unique: true },
@@ -21,6 +30,8 @@ const vendorSchema = new mongoose.Schema(
     description: { type: String, default: "", trim: true },
     city: { type: String, required: true, trim: true, index: true },
     address: { type: String, default: "", trim: true },
+    // Shop ki location (distance filter ke liye). Public API me kabhi nahi bheji jaati.
+    location: { type: pointSchema, default: undefined },
     phone: { type: String, default: "", trim: true },
     // Number that receives WhatsApp booking alerts. Falls back to phone.
     whatsappNumber: { type: String, default: "", trim: true },
@@ -36,6 +47,7 @@ const vendorSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+vendorSchema.index({ location: "2dsphere" });
 vendorSchema.index({ businessName: "text", description: "text", city: "text" });
 
 export default mongoose.model("Vendor", vendorSchema);
