@@ -1,13 +1,77 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ORUVYA – Wedding Photographers, Makeup & Mehndi Artists</title>
+
+    <!-- Icons (Google search results me bhi favicon yahi se aata hai) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#8b1e3f" />
+
+    <!-- Default SEO (har page apna title/description React se badal leta hai: src/components/Seo.jsx) -->
+    <title>ORUVYA – Wedding Photographers, Makeup & Mehndi Artists in Lucknow</title>
+    <meta
+      name="description"
+      content="Find and book trusted wedding photographers, bridal makeup artists and mehndi artists in Lucknow. Compare packages, check availability and send a booking request online with ORUVYA."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+
+    <!-- Share preview (WhatsApp, Facebook, X) -->
+    <meta property="og:site_name" content="ORUVYA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="ORUVYA – Wedding Photographers, Makeup & Mehndi Artists in Lucknow" />
+    <meta
+      property="og:description"
+      content="Compare packages, check availability and book trusted wedding vendors in Lucknow."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
+
+    <!-- Structured data: business ki pehchaan Google ko -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "ORUVYA",
+            "alternateName": "Oruvya",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/apple-touch-icon.png",
+            "slogan": "One Place for Every Celebration",
+            "description": "ORUVYA is a vendor marketplace to find and book wedding photographers, bridal makeup artists and mehndi artists in Lucknow.",
+            "areaServed": { "@type": "City", "name": "Lucknow" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "name": "ORUVYA",
+            "url": "__SITE_URL__/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "__SITE_URL__/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>ORUVYA – Wedding Photographers, Makeup &amp; Mehndi Artists in Lucknow</h1>
+      <p>Please enable JavaScript to browse and book wedding vendors on ORUVYA.</p>
+      <ul>
+        <li><a href="/wedding-photographers-in-lucknow">Wedding Photographers in Lucknow</a></li>
+        <li><a href="/bridal-makeup-artists-in-lucknow">Bridal Makeup Artists in Lucknow</a></li>
+        <li><a href="/mehndi-artists-in-lucknow">Mehndi Artists in Lucknow</a></li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

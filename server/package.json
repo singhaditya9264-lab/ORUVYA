@@ -12,7 +12,8 @@
     "start": "node server.js",
     "seed": "node scripts/seedVendors.js",
     "make-admin": "node scripts/makeAdmin.js",
-    "backfill-location": "node scripts/backfillLocation.js"
+    "backfill-location": "node scripts/backfillLocation.js",
+    "generate-sitemap": "node scripts/generateSitemap.js"
   },
   "license": "ISC",
   "dependencies": {

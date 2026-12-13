@@ -13,7 +13,7 @@ const icon = (children) => (
 const services = [
   {
     label: "Professional Photographers",
-    to: "/vendors?category=Photographer",
+    to: "/wedding-photographers-in-lucknow",
     icon: icon(<>
       <path d="M5 11h4l2-3h10l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V12a1 1 0 0 1 1-1z" />
       <circle cx="16" cy="18" r="5" />
@@ -21,7 +21,7 @@ const services = [
   },
   {
     label: "Makeup Artists",
-    to: "/vendors?category=Makeup%20Artist",
+    to: "/bridal-makeup-artists-in-lucknow",
     icon: icon(<>
       <path d="M27 5 14 18" />
       <path d="M14 18c-4-1-7 1-7 5 0 2-1 3-2 4 6 1 12-1 11-7z" />
@@ -29,7 +29,7 @@ const services = [
   },
   {
     label: "Mehndi Artists",
-    to: "/vendors?category=Mehndi%20Artist",
+    to: "/mehndi-artists-in-lucknow",
     icon: icon(<>
       <path d="M10 27c-3-3-5-6-5-9l2-4c.8-1 2-.5 2 .8V19" />
       <path d="M9 19V9a1.5 1.5 0 0 1 3 0v8" />

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Starter file. Run `npm run generate-sitemap` in /server to rebuild it with your domain and all approved vendors. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.com/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/vendors</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/wedding-photographers-in-lucknow</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/bridal-makeup-artists-in-lucknow</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/mehndi-artists-in-lucknow</loc></url>
+</urlset>

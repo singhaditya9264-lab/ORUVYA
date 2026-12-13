@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import "../style/Vendors.css";
 import { getVendors } from "../api/vendorApi";
 import { CATEGORIES, apiError } from "../lib/format";
 import { useUserLocation } from "../context/LocationContext";
 import { NEARBY_RADIUS_KM } from "../lib/serviceArea";
+import { Seo } from "../components/Seo";
+import { LANDING_PAGES, SITE_URL, landingForCategory, vendorPath } from "../lib/seo";
 
 const PLACEHOLDER = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80";
 
-export const Vendors = () => {
+// landing = lib/seo.js ke LANDING_PAGES me se ek (jaise /wedding-photographers-in-lucknow), /vendors par undefined
+export const Vendors = ({ landing }) => {
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const category = params.get("category") || "All";
+  const category = params.get("category") || landing?.category || "All";
   const q = params.get("q") || "";
   const page = Number(params.get("page")) || 1;
 
@@ -49,19 +53,44 @@ export const Vendors = () => {
     };
   }, [category, q, page, lat, lng, detecting]);
 
+  // Chips: category ke liye saaf landing URL, baaki ke liye /vendors
+  const chipTarget = (c) => (c === "All" ? "/vendors" : landingForCategory(c)?.path ?? `/vendors?category=${encodeURIComponent(c)}`);
+
+  // /vendors?category=Photographer ka canonical landing page hota hai (duplicate content se bachne ke liye)
+  const pageLanding = landing ?? landingForCategory(params.get("category"));
+  const seoPath = pageLanding ? pageLanding.path : "/vendors";
+  const seoTitle = pageLanding?.title ?? "Wedding Vendors in Lucknow – Photographers, Makeup & Mehndi Artists | ORUVYA";
+  const seoDescription =
+    pageLanding?.description ??
+    "Browse wedding photographers, bridal makeup artists and mehndi artists in Lucknow. Compare packages, check availability and book online with ORUVYA.";
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: pageLanding?.h1 ?? "Vendors", item: `${SITE_URL}${seoPath}` },
+    ],
+  };
+
   return (
     <main className="vendors-page">
+      <Seo title={seoTitle} description={seoDescription} path={seoPath} noindex={Boolean(q)} jsonLd={breadcrumb} />
+
       <section className="vendors-header">
         <p>ORUVYA VENDORS</p>
-        <h1>Find Wedding Professionals</h1>
-        <span>Discover trusted photographers, makeup artists and mehndi artists near you.</span>
+        <h1>{landing?.h1 ?? "Find Wedding Professionals"}</h1>
+        <span>
+          {landing
+            ? landing.description
+            : "Discover trusted photographers, makeup artists and mehndi artists near you."}
+        </span>
       </section>
 
       <form
         className="vendor-search"
         onSubmit={(e) => {
           e.preventDefault();
-          update({ category, q: search.trim() });
+          update({ q: search.trim() });
         }}
       >
         <input placeholder="Search by name, city or style…" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -70,7 +99,7 @@ export const Vendors = () => {
 
       <section className="vendor-filters">
         {["All", ...CATEGORIES].map((c) => (
-          <button key={c} className={category === c ? "active" : ""} onClick={() => update({ category: c, q })}>
+          <button key={c} className={category === c ? "active" : ""} onClick={() => navigate(chipTarget(c))}>
             {c}
           </button>
         ))}
@@ -93,7 +122,7 @@ export const Vendors = () => {
             {result.data.map((vendor) => (
               <article className="vendor-card" key={vendor._id}>
                 <div className="vendor-image">
-                  <img src={vendor.images?.[0]?.url || PLACEHOLDER} alt={vendor.businessName} />
+                  <img src={vendor.images?.[0]?.url || PLACEHOLDER} alt={`${vendor.businessName} – ${vendor.category} in ${vendor.city}`} loading="lazy" />
                   {vendor.isVerified && <span className="verified">✓ Verified</span>}
                 </div>
                 <div className="vendor-info">
@@ -108,7 +137,7 @@ export const Vendors = () => {
                       <strong>★ {vendor.rating || "New"}</strong>
                       <p>{vendor.reviews} reviews</p>
                     </div>
-                    <Link to={`/vendors/${vendor._id}`}>View Profile</Link>
+                    <Link to={vendorPath(vendor)}>View Profile</Link>
                   </div>
                 </div>
               </article>
@@ -117,12 +146,25 @@ export const Vendors = () => {
 
           {result.pages > 1 && (
             <div className="pager">
-              <button disabled={page <= 1} onClick={() => update({ category, q, page: String(page - 1) })}>← Prev</button>
+              <button disabled={page <= 1} onClick={() => update({ page: String(page - 1) })}>← Prev</button>
               <span>Page {result.page} of {result.pages}</span>
-              <button disabled={page >= result.pages} onClick={() => update({ category, q, page: String(page + 1) })}>Next →</button>
+              <button disabled={page >= result.pages} onClick={() => update({ page: String(page + 1) })}>Next →</button>
             </div>
           )}
         </>
+      )}
+
+      {landing && (
+        <section className="seo-text">
+          <h2>{landing.label} in Lucknow</h2>
+          {landing.intro.map((t) => <p key={t}>{t}</p>)}
+          <p lang="hi">{landing.hindi}</p>
+          <div className="seo-links">
+            {LANDING_PAGES.filter((l) => l.path !== landing.path).map((l) => (
+              <Link key={l.path} to={l.path}>{l.label} in Lucknow</Link>
+            ))}
+          </div>
+        </section>
       )}
     </main>
   );

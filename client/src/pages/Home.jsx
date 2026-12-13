@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { Hero } from "../components/Hero";
+import { Seo } from "../components/Seo";
+import { landingForCategory } from "../lib/seo";
 import "../style/Home.css";
 
 const categories = [
@@ -11,6 +13,10 @@ const categories = [
 export const Home = () => {
   return (
     <main>
+      <Seo
+        title="ORUVYA – Wedding Photographers, Makeup & Mehndi Artists in Lucknow"
+        path="/"
+      />
       {/* Hero */}
       <Hero />
 
@@ -33,7 +39,7 @@ export const Home = () => {
 
               <p>{category.description}</p>
 
-              <Link to={`/vendors?category=${encodeURIComponent(category.title)}`}>Explore →</Link>
+              <Link to={landingForCategory(category.title)?.path ?? "/vendors"}>Explore →</Link>
             </div>
           ))}
         </div>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /vendor/dashboard
+Disallow: /my-bookings
+Disallow: /api/
+
+# Run `npm run generate-sitemap` in /server after setting SITE_URL: it rewrites this file with your real domain.
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml

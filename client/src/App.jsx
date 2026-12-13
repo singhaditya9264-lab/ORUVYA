@@ -7,6 +7,9 @@ import { Header } from "./components/Header";
 import { Toast } from "./components/Toast";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AssistantWidget } from "./components/AssistantWidget";
+import { Footer } from "./components/Footer";
+import { PrivateRouteSeo } from "./components/Seo";
+import { LANDING_PAGES } from "./lib/seo";
 
 import { Home } from "./pages/Home";
 import { Vendors } from "./pages/Vendors";
@@ -39,10 +42,14 @@ function App() {
          <LocationProvider>
           <Header />
           <Toast />
+          <PrivateRouteSeo />
 
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/vendors" element={<Vendors />} />
+            {LANDING_PAGES.map((l) => (
+              <Route key={l.path} path={l.path} element={<Vendors landing={l} />} />
+            ))}
             <Route path="/vendors/:id" element={<VendorDetails />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -66,6 +73,7 @@ function App() {
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <Footer />
           <AssistantWidget />
          </LocationProvider>
         </NotificationProvider>

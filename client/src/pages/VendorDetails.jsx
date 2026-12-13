@@ -4,13 +4,16 @@ import { getVendorById, checkAvailability } from "../api/vendorApi";
 import { createBooking } from "../api/bookingApi";
 import { useAuth } from "../context/AuthContext";
 import { apiError, inr, todayStr } from "../lib/format";
+import { Seo } from "../components/Seo";
+import { SITE_URL, idFromParam, vendorPath } from "../lib/seo";
 import "../style/VendorDetails.css";
 import "../style/Common.css";
 
 const PLACEHOLDER = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80";
 
 export const VendorDetails = () => {
-  const { id } = useParams();
+  const { id: param } = useParams();
+  const id = idFromParam(param); // URL: /vendors/<slug>-<id> ya purana /vendors/<id>
   const { user } = useAuth();
 
   const [vendor, setVendor] = useState(null);
@@ -73,6 +76,7 @@ export const VendorDetails = () => {
   if (error || !vendor) {
     return (
       <div className="vendor-not-found">
+        <Seo noindex title="Vendor not found | ORUVYA" />
         <h1>Vendor Not Found</h1>
         <p>{error}</p>
         <Link to="/vendors">Back to Vendors</Link>
@@ -84,10 +88,41 @@ export const VendorDetails = () => {
   const cover = images[activeImage]?.url || PLACEHOLDER;
   const canBook = user?.role === "customer";
 
+  // SEO: har vendor page ka apna title, description aur schema.org LocalBusiness data.
+  // Rating / reviews jaan-boojh kar schema me nahi daale: Google sirf asli, verifiable reviews allow karta hai.
+  const path = vendorPath(vendor);
+  const about = (vendor.description || "").trim();
+  const seoDescription =
+    about.length >= 50
+      ? about.slice(0, 155).trim()
+      : `${vendor.businessName} is a ${vendor.category.toLowerCase()} in ${vendor.city}. View packages, check availability and send a booking request on ORUVYA.`;
+  const seoJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: vendor.businessName,
+    description: seoDescription,
+    url: `${SITE_URL}${path}`,
+    image: images.map((i) => i.url).slice(0, 5),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: vendor.city,
+      ...(vendor.city?.toLowerCase() === "lucknow" ? { addressRegion: "Uttar Pradesh" } : {}),
+      addressCountry: "IN",
+    },
+  };
+
   return (
     <main className="vendor-details">
+      <Seo
+        title={`${vendor.businessName} – ${vendor.category} in ${vendor.city} | ORUVYA`}
+        description={seoDescription}
+        path={path}
+        image={images[0]?.url}
+        type="profile"
+        jsonLd={seoJsonLd}
+      />
       <section className="vendor-cover">
-        <img src={cover} alt={vendor.businessName} />
+        <img src={cover} alt={`${vendor.businessName} – ${vendor.category} in ${vendor.city}`} />
         <div className="cover-overlay">
           <div>
             <span>{vendor.category}</span>
@@ -100,7 +135,7 @@ export const VendorDetails = () => {
       {images.length > 1 && (
         <div className="gallery-strip">
           {images.map((img, i) => (
-            <img key={img.publicId} src={img.url} alt="" className={i === activeImage ? "active" : ""} onClick={() => setActiveImage(i)} />
+            <img key={img.publicId} src={img.url} alt={`${vendor.businessName} photo ${i + 1}`} loading="lazy" className={i === activeImage ? "active" : ""} onClick={() => setActiveImage(i)} />
           ))}
         </div>
       )}
