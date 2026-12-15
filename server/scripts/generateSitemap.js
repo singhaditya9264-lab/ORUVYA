@@ -39,7 +39,7 @@ const urls = [
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
-const robots = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /vendor/dashboard\nDisallow: /my-bookings\nDisallow: /api/\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+const robots = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /vendor/dashboard\nDisallow: /my-bookings\nDisallow: /profile\nDisallow: /api/\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(here, "../../client/public");

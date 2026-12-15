@@ -16,3 +16,13 @@ export const CATEGORIES = ["Photographer", "Makeup Artist", "Mehndi Artist"];
 
 export const apiError = (err, fallback = "Something went wrong") =>
   err?.response?.data?.message || err?.message || fallback;
+
+// "Aarav Sharma" -> "AS" (profile avatar ke liye)
+export const initials = (name) =>
+  String(name || "?")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();

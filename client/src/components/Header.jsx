@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { NotificationBell } from "./NotificationBell";
 import { homeFor } from "../lib/roles";
+import { initials } from "../lib/format";
 import "../style/Header.css";
 
 const BRAND = "ORUVYA";
@@ -65,7 +66,10 @@ export const Header = () => {
           <div className="header-buttons">
             {loading ? null : user ? (
               <>
-                <span className="header-user">{user.name.split(" ")[0]}</span>
+                <NavLink to="/profile" className="header-profile" title="My profile" aria-label="My profile">
+                  <span className="avatar">{initials(user.name)}</span>
+                  <span className="header-user">{user.name.split(" ")[0]}</span>
+                </NavLink>
                 <button className="login-btn" onClick={handleLogout}>Logout</button>
               </>
             ) : (
@@ -99,7 +103,10 @@ export const Header = () => {
           <div className="mobile-auth">
             {loading ? null : user ? (
               <>
-                <span className="mobile-user">Hi, {user.name.split(" ")[0]}</span>
+                <NavLink to="/profile" className="mobile-profile" onClick={close}>
+                  <span className="avatar">{initials(user.name)}</span>
+                  <span className="mobile-user">{user.name.split(" ")[0]} · My Profile</span>
+                </NavLink>
                 <button className="login-btn" onClick={handleLogout}>Logout</button>
               </>
             ) : (

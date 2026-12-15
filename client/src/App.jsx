@@ -8,6 +8,7 @@ import { Toast } from "./components/Toast";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AssistantWidget } from "./components/AssistantWidget";
 import { Footer } from "./components/Footer";
+import { Profile } from "./pages/Profile";
 import { PrivateRouteSeo } from "./components/Seo";
 import { LANDING_PAGES } from "./lib/seo";
 
@@ -53,6 +54,10 @@ function App() {
             <Route path="/vendors/:id" element={<VendorDetails />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="/profile" element={<Profile />} />
+            </Route>
 
             <Route element={<ProtectedRoute roles={["customer"]} />}>
               <Route path="/my-bookings" element={<MyBookings />} />

@@ -233,3 +233,30 @@
     max-width: 130px;
   }
 }
+
+/* Profile avatar (header) */
+.header-profile,
+.mobile-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #8b1e3f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.header-profile:hover .header-user,
+.header-profile.active .header-user {
+  color: #8b1e3f;
+}

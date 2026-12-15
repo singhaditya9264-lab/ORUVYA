@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /vendor/dashboard
 Disallow: /my-bookings
+Disallow: /profile
 Disallow: /api/
 
 # Run `npm run generate-sitemap` in /server after setting SITE_URL: it rewrites this file with your real domain.

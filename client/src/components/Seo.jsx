@@ -71,6 +71,7 @@ export const Seo = ({ title, description = DEFAULT_DESCRIPTION, path, image = DE
 const PRIVATE = [
   { prefix: "/login", title: "Login | ORUVYA" },
   { prefix: "/register", title: "Join ORUVYA | Create an account" },
+  { prefix: "/profile", title: "My Profile | ORUVYA" },
   { prefix: "/my-bookings", title: "My Bookings | ORUVYA" },
   { prefix: "/vendor/dashboard", title: "Vendor Dashboard | ORUVYA" },
   { prefix: "/admin", title: "Admin | ORUVYA" },
